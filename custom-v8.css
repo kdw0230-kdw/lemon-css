@@ -155,3 +155,125 @@ bottom:22%!important
 bottom:8%!important
 }
 }
+
+/* 오픈 일정 전체 영역 */
+.main-date1 {
+    text-align: center !important;
+    background: none !important;
+}
+
+/* 황금빛 반투명 프레임 */
+.main-date1 > span {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    box-sizing: border-box;
+
+    padding: 10px 25px !important;
+
+    background: linear-gradient(
+        90deg,
+        rgba(40, 19, 0, 0.70),
+        rgba(68, 37, 3, 0.85),
+        rgba(40, 19, 0, 0.70)
+    ) !important;
+
+    border: 3px double #f5cf6a;
+    border-radius: 9px;
+
+    color: #fff0b3 !important;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 27px !important;
+    font-weight: 900 !important;
+    letter-spacing: -0.8px;
+    line-height: 1.5;
+
+    text-shadow:
+        0 1px 0 #805000,
+        0 2px 3px #241100;
+
+    box-shadow:
+        0 0 12px rgba(255,206,74,0.4),
+        inset 0 0 12px rgba(227,160,41,0.2);
+}
+
+/* 좌우 황금색 별 장식 */
+.main-date1 > span::before,
+.main-date1 > span::after {
+    content: '\2726';
+    font-family: 'Segoe UI Symbol', serif;
+    color: #ffdb75;
+    font-size: 21px;
+    text-shadow: 0 0 8px #ffb900;
+}
+
+.main-date1 > span::before {
+    margin-right: 10px;
+}
+
+.main-date1 > span::after {
+    margin-left: 10px;
+}
+
+/* OPEN 텍스트 강조 */
+.main-date1 .open-text {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 30px !important;
+    font-weight: 900 !important;
+    font-style: italic;
+    letter-spacing: 1px;
+
+    color: #ffda65 !important;
+    margin-left: 5px;
+
+    text-shadow:
+        0 1px 0 #9c5900,
+        0 2px 3px #301500,
+        0 0 10px rgba(255,190,40,0.5);
+}
+
+/* 프레임 은은한 발광 효과 */
+.main-date1 > span {
+    animation: lemonDateGlow 3s ease-in-out infinite;
+}
+
+@keyframes lemonDateGlow {
+    0%, 100% {
+        box-shadow:
+            0 0 8px rgba(255,206,74,0.3),
+            inset 0 0 8px rgba(227,160,41,0.2);
+    }
+
+    50% {
+        box-shadow:
+            0 0 18px rgba(255,206,74,0.65),
+            inset 0 0 12px rgba(227,160,41,0.35);
+    }
+}
+
+/* 모바일 대응 */
+@media (max-width: 600px) {
+
+    .main-date1 > span {
+        font-size: 16px !important;
+        padding: 8px 10px !important;
+        max-width: 95%;
+    }
+
+    .main-date1 .open-text {
+        font-size: 19px !important;
+    }
+
+    .main-date1 > span::before,
+    .main-date1 > span::after {
+        font-size: 13px;
+        margin: 0 4px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .main-date1 > span {
+        animation: none;
+    }
+}
+
